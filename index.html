@@ -110,6 +110,18 @@ ul.clean li{margin:6px 0}
 .award p{color:#d4ebdc;margin:0}
 .award .tag{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
 
+.notice{display:flex;gap:14px;align-items:flex-start;background:var(--green-l);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);border-radius:var(--r);padding:14px 18px;margin-bottom:34px;font-size:15.5px;color:var(--ink)}
+.notice b{white-space:nowrap}
+.notice .ni{font-size:20px;line-height:1.3}
+.vs td:first-child{font-weight:600;white-space:nowrap}
+.vs td:last-child{background:var(--green-l)}
+.vs th:last-child{color:var(--green-d)}
+.isnt{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.isnt{grid-template-columns:1fr}}
+.isnt .card h3{display:flex;gap:8px;align-items:center}
+.isnt ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.isnt li{margin:6px 0}
+.quote{border-left:4px solid var(--green);padding:4px 0 4px 18px;margin:20px 0;color:var(--muted);font-size:18px;max-width:60ch}
 footer{padding:40px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -122,18 +134,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <a class="brand" href="#top"><span class="dot"></span>Beyond Observation</a>
     <nav>
       <a href="#problem">Problem</a>
+      <a href="#why">Why this project</a>
+      <a href="#different">Why it's different</a>
       <a href="#how">How it works</a>
-      <a href="#features">Features</a>
       <a href="#demo">In action</a>
       <a href="#results">Results</a>
-      <a href="#status">Status</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About this page</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 <div class="wrap hero">
+  <div class="notice" role="note"><span class="ni">📄</span><span><b>This page is a summary, not the project.</b> It explains what the system does and why it matters. The full project (13 development sprints, a technical report of over 60,000 words, the source code, the 1.2-billion-row dataset and the test evidence) is not published here. <a href="#about">What's included and what isn't ↓</a></span></div>
   <span class="eyebrow">Satellite data · Machine learning · Precision farming</span>
   <h1>Know exactly <em>where</em> your field needs water.</h1>
   <p class="lead">A free, web-based tool that turns open satellite imagery and weather data into pixel-level maps of crop health, water demand and nutrient needs, with a 7-day forecast that keeps working when clouds block the satellite.</p>
@@ -166,6 +179,51 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="pn"><b>70%</b><span>of the world's fresh water is used by farming.</span></div>
       <div class="pn"><b>40%</b><span>of that irrigation water is wasted through poor technique.</span></div>
       <div class="pn"><b>90 m+</b><span>people in eastern and southern Africa facing extreme hunger after record drought.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why I built this</h2>
+    <p class="sub">The motivation, in three parts.</p>
+    <div class="grid g3">
+      <div class="card"><h3>The cost barrier is real</h3><p>Satellite irrigation advice already exists, but it is aimed at paying customers. Talking to a farmer in Warwickshire, and looking at what smallholders in West Africa can afford, the pattern was clear: the barrier to precision agriculture is <em>cost</em>, not technical know-how.</p></div>
+      <div class="card"><h3>The data is free, the access isn't</h3><p>Hundreds of satellites already photograph every field on Earth, and much of it is open. But raw imagery is huge, noisy and cloud-covered, so it is useless to a farmer without serious engineering between the satellite and the decision.</p></div>
+      <div class="card"><h3>Water can't be guessed any more</h3><p>With droughts and floods arriving unpredictably, irrigating by habit wastes the most precious input in farming. A farmer needs to know <em>where in the field</em>, <em>how much</em> and <em>when</em>.</p></div>
+    </div>
+    <p class="quote">The goal: take the same quality of insight that large agribusinesses get, and make it free, in a browser, for the farmers who need it most.</p>
+  </div>
+</section>
+
+<section id="different" class="alt">
+  <div class="wrap">
+    <h2>Why it's different</h2>
+    <p class="sub">I reviewed existing tools before designing this, including commercial satellite irrigation-advice services and open evapotranspiration datasets. Here is what sets this project apart.</p>
+
+    <div class="tw">
+    <table class="vs">
+      <thead><tr><th>&nbsp;</th><th>Typical existing tools</th><th>This project</th></tr></thead>
+      <tbody>
+        <tr><td>Cost</td><td>Commercial services priced for large or well-funded farms</td><td>Free, built on open satellite data and open-source software</td></tr>
+        <tr><td>Detail</td><td>Field-level estimates, or coarser satellite resolution (e.g. Landsat)</td><td>Pixel-level maps at 5–10 m inside a single field</td></tr>
+        <tr><td>Clouds</td><td>Some interpolate between satellite passes, which sudden changes can skew</td><td>Harmonic + Savitzky-Golay gap-filling, then a machine-learning forecast for the days with no data</td></tr>
+        <tr><td>Outputs</td><td>Often focused on either water or vegetation health</td><td>Water, nitrogen, phosphorus, potassium, photosynthesis and health in one view</td></tr>
+        <tr><td>Looking ahead</td><td>Often built around current or past conditions</td><td>7-day recursive forecast of evapotranspiration and nutrient demand</td></tr>
+        <tr><td>Evidence</td><td>Methods and accuracy are not always openly benchmarked</td><td>Several models built and benchmarked head-to-head (ARIMA, SARIMA, XGBoost, Random Forest, LightGBM) with published error metrics</td></tr>
+        <tr><td>From insight to action</td><td>Stops at a report or message</td><td>Extended into an autonomous tractor that applies water and nutrients on its own (DurHack winner)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="caption">Based on my own review of public documentation for tools such as Future Water's SOSIA and OpenET. It is not an exhaustive market survey.</p>
+
+    <h3 style="margin-top:44px">Five things that make it special</h3>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><div class="ico">🛰️</div><h3>Built for the cloudy days</h3><p>Most satellite tools go quiet when cloud blocks the view. This one is designed around that failure: it reconstructs the missing signal and forecasts through it.</p></div>
+      <div class="card"><div class="ico">🧮</div><h3>Physics plus machine learning</h3><p>Established agronomic physics (Penman-Monteith) provides the ground truth. The ML model learns from it rather than replacing it, which keeps results physically sensible.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Chosen on evidence</h3><p>Every major technique was tried and measured. Heavier or fancier methods (SARIMA, an Extended Kalman Filter, LSTM) were dropped when they lost on accuracy, speed or data requirements.</p></div>
+      <div class="card"><div class="ico">🔁</div><h3>End to end, by one person</h3><p>Data engineering, database design, remote sensing, forecasting, a web app and field hardware, all designed, built, tested and evaluated as one coherent system.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Made for where it's needed</h3><p>Runs in a browser, needs no special hardware on the farm, and targets regions where cost, not technology, is what keeps farmers out.</p></div>
     </div>
   </div>
 </section>
@@ -304,19 +362,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
+<section id="about">
+  <div class="wrap">
+    <h2>About this page</h2>
+    <p class="sub">So there is no confusion about what you are looking at.</p>
+    <div class="isnt">
+      <div class="card">
+        <h3>✅ This page is</h3>
+        <ul>
+          <li>A public <strong>summary</strong> of what the project is, what it does and why it matters</li>
+          <li>Real screenshots from the working web application</li>
+          <li>Headline results from the project's own evaluation</li>
+          <li>An honest account of current limitations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>❌ This page is not</h3>
+        <ul>
+          <li>The project itself, or a demo you can run</li>
+          <li>The source code, models, database or data pipeline</li>
+          <li>The full technical report: 13 sprints of design, code, testing and evaluation (60,000+ words)</li>
+          <li>A description of the method in enough detail to reproduce it</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:22px">Reviewers who would like to see the complete project (the full report, code walkthrough, test evidence or a live demonstration) are welcome to ask via the contact details below.</p>
+  </div>
+</section>
+
 <section id="contact" class="alt">
   <div class="wrap">
     <h2>Get in touch</h2>
     <p>The project is under active development, with real-world trials planned for farms in low-income regions that don't currently have access to this kind of software. Questions, collaboration or feedback are very welcome.</p>
     <p><a class="btn primary" href="mailto:Aryan.soni.work@outlook.com">Email Aryan Soni</a></p>
-    <p class="caption">This page gives an overview of what the project does. The full method and source code are not published here.</p>
+    <p class="caption">This page is a summary. The full method, code and report are not published here.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Aryan Soni</span>
+    <span>© 2026 Aryan Soni · Summary page only; full project not published</span>
     <span>Contains modified Copernicus Sentinel data and ERA5 reanalysis data.</span>
   </div>
 </footer>
