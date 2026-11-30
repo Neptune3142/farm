@@ -19,6 +19,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .dot{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-l)}
 nav{display:flex;gap:6px;overflow-x:auto}
 nav a{color:var(--muted);text-decoration:none;font-size:14.5px;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav{flex:1;min-width:0}
+.navext{flex:none;font-size:14px;font-weight:600;text-decoration:none;color:var(--green-d);border:1px solid var(--green);padding:6px 14px;border-radius:99px;white-space:nowrap}
+.navext:hover{background:var(--green-l)}
+@media(max-width:700px){.navext{display:none}}
 nav a:hover,nav a.on{background:var(--green-l);color:var(--green-d)}
 h1{font-size:clamp(34px,5vw,56px);line-height:1.07;letter-spacing:-.03em;margin:16px 0}
 h1 em{font-style:normal;color:var(--green)}
@@ -112,6 +116,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px so
   <nav id="nav">
     <a href="#pitch">The pitch</a><a href="#demo">Live demo</a><a href="#progress">Progress</a><a href="#durhack">DurHack</a><a href="#scorecard">Scorecard</a><a href="#impact">Impact &amp; next steps</a>
   </nav>
+  <a class="navext" href="https://neptune3142.github.io/farm/">Project website ↗</a>
 </div></header>
 
 <main id="top">
@@ -261,12 +266,13 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px so
     <div class="tags" style="margin-top:12px">
       <span class="tag">Pilot farm introductions</span><span class="tag">Local-market insight</span><span class="tag">Business model &amp; sustainability</span><span class="tag">Language &amp; UX testing</span><span class="tag">Compute / hosting support</span><span class="tag">Impact measurement</span>
     </div>
-    <div class="cta"><a class="btn p" href="mailto:Aryan.soni.work@outlook.com">Get in touch</a><a class="btn g" href="../">Read the project summary</a></div>
+    <div class="cta"><a class="btn p" href="mailto:Aryan.soni.work@outlook.com">Get in touch</a><a class="btn g" href="https://neptune3142.github.io/farm/">Visit the project website ↗</a><a class="btn g" href="https://github.com/Neptune3142/farm">GitHub repository ↗</a></div>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap">
+  <p><a href="https://neptune3142.github.io/farm/">Project website</a> · <a href="https://github.com/Neptune3142/farm">GitHub repository</a></p>
   <p>Prototype demo by Aryan Soni. This is a summary of work in progress; the full method, code and report are not published here.</p>
   <p>Contains modified Copernicus Sentinel data and ERA5 reanalysis data.</p>
 </div></footer>
