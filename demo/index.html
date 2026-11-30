@@ -90,6 +90,14 @@ tr:last-child td{border-bottom:0}td small{display:block;color:var(--muted);font-
 .bar i{display:block;height:14px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
 .bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);border-radius:99px}.bar b{text-align:right}
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tag{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:14.5px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:26px 0 6px}
+.flow div{flex:1 1 150px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;position:relative}
+.flow div b{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--green-d);margin-bottom:2px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--green);font-weight:700;background:var(--surface);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:13px;z-index:1}
+@media(max-width:700px){.flow div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%)}}
+.award{background:linear-gradient(135deg,#0f3d28,#14573a);color:#fff;border-radius:var(--r);padding:30px;margin-bottom:36px}
+.award h2{color:#fff;margin:8px 0 8px}.award p{color:#d4ebdc;margin:0;max-width:70ch}
+.award .badge{display:inline-block;font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
 .sdg{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .sdg b{flex:none;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:17px}
 .note{border-left:4px solid var(--amber);background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;font-size:15px;color:var(--muted)}
@@ -102,7 +110,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px so
 <header><div class="wrap">
   <a class="brand" href="#top"><span class="dot"></span>Beyond Observation</a>
   <nav id="nav">
-    <a href="#pitch">The pitch</a><a href="#demo">Live demo</a><a href="#progress">Progress</a><a href="#scorecard">Scorecard</a><a href="#impact">Impact &amp; next steps</a>
+    <a href="#pitch">The pitch</a><a href="#demo">Live demo</a><a href="#progress">Progress</a><a href="#durhack">DurHack</a><a href="#scorecard">Scorecard</a><a href="#impact">Impact &amp; next steps</a>
   </nav>
 </div></header>
 
@@ -128,7 +136,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px so
       <div class="card"><div class="num">1</div><h3>The problem</h3><p>Farming uses <strong>70%</strong> of the world's fresh water, and <strong>40%</strong> of that is wasted. Meanwhile 90 million+ people in eastern and southern Africa face extreme hunger after record drought.</p></div>
       <div class="card"><div class="num">2</div><h3>The gap</h3><p>Satellite irrigation advice exists, but it is priced for well-funded farms. Farmers told me the barrier is <em>cost</em>, not know-how.</p></div>
       <div class="card"><div class="num">3</div><h3>The solution</h3><p>A free browser tool: pick a field, see where it's thirsty and hungry, and get a forecast, even through cloud, using only open data.</p></div>
-      <div class="card"><div class="num">4</div><h3>The proof</h3><p>It works today on a real field, forecasts at R² 0.95, and powered an autonomous tractor that won <strong>1st of 650+</strong> at DurHack.</p></div>
+      <div class="card"><div class="num">4</div><h3>The proof</h3><p>It works today on a real field, forecasts at R² 0.95, and drove an autonomous tractor that won <strong>1st place out of 650+</strong> hackers at DurHack.</p></div>
     </div>
   </div>
 </section>
@@ -163,7 +171,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px so
       <li><span class="sp">Sprints 6–7</span><div><h3>Seeing through clouds</h3><p>Gap-filling that reconstructs missing satellite readings. Reduced error from 0.089 to 0.038 versus simple interpolation.</p></div><span class="chip ok">Built</span></li>
       <li><span class="sp">Sprints 8–11</span><div><h3>Forecasting</h3><p>Four forecasting approaches tested head-to-head. The winner trains in about 3 minutes and predicts water demand a week ahead.</p></div><span class="chip ok">Built</span></li>
       <li><span class="sp">Sprints 12–13</span><div><h3>Web app</h3><p>Pick a field on a map, get a health report, water and nutrient heatmaps and a suggested tractor route.</p></div><span class="chip ok">Built</span></li>
-      <li><span class="sp">DurHack</span><div><h3>Autonomous tractor</h3><p>An Arduino-driven tractor that sweeps the field and applies nutrients where the model says, with zero human input. Won 1st place of 650+.</p></div><span class="chip ok">Prototype</span></li>
+      <li><span class="sp">DurHack</span><div><h3>Autonomous tractor</h3><p>An Arduino-driven tractor that sweeps the field and applies nutrients exactly where the model says, with zero human input. Won 1st place out of 650+ at DurHack. <a href="#durhack">See how ↓</a></p></div><span class="chip ok">Prototype</span></li>
       <li><span class="sp">Next</span><div><h3>From prototype to product</h3><p>Faster processing, a simpler farmer-friendly interface, and real-world pilots (see "Impact &amp; next steps").</p></div><span class="chip nx">In progress</span></li>
     </ol>
 
@@ -184,7 +192,32 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px so
   </div>
 </section>
 
-<section id="scorecard">
+<section id="durhack">
+  <div class="wrap">
+    <div class="award">
+      <span class="badge">🏆 DurHack · Accenture &amp; MLH · November 2026</span>
+      <h2>1st place out of 650+ hackers</h2>
+      <p>Took my NFU Farmvention work from model to machine: an Arduino-driven autonomous tractor that sweeps the field and applies nutrients where needed with zero human input.</p>
+    </div>
+    <h2>From model to machine</h2>
+    <p class="sub">The forecasting model doesn't stop at a map. At DurHack it closed the loop: data in, decision made, field treated, all automatically.</p>
+    <div class="flow" aria-label="Pipeline from new data to field treatment">
+      <div><b>1 · New data</b>Fresh satellite and weather data arrives</div>
+      <div><b>2 · Retrain</b>Slurm jobs on a supercomputer retrain the model the moment data lands</div>
+      <div><b>3 · Sensor fusion</b>Multiple data sources combined into one picture of the field</div>
+      <div><b>4 · Drive</b>Arduino tractor sweeps the field, guided by that picture</div>
+      <div><b>5 · Apply</b>MOSFET relays irrigate and dose nutrients</div>
+    </div>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><div class="num">🚜</div><h3>Autonomous tractor</h3><p>An Arduino-driven tractor that sweeps the field and applies nutrients where they're needed, with <strong>zero human input</strong>.</p></div>
+      <div class="card"><div class="num">♻️</div><h3>A model that never goes stale</h3><p>Slurm jobs on a supercomputer pull in new data and retrain the model the moment it arrives, so decisions always reflect the latest conditions.</p></div>
+      <div class="card"><div class="num">⚡</div><h3>Precision actuation</h3><p>Dedicated MOSFET relays I designed to irrigate the field and supply <em>varying</em> amounts of nutrients, matching the map patch by patch.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px"><strong>Why it matters for impact:</strong> a map only helps if someone acts on it. Automating the last step cuts labour and guesswork, and applies water and fertiliser only where the model says they're needed, which is what reduces waste.</p>
+  </div>
+</section>
+
+<section id="scorecard" class="alt">
   <div class="wrap">
     <h2>Honest scorecard</h2>
     <p class="sub">Measured against the success criteria set at the start of the project. Judges and partners trust a team that knows its gaps.</p>
@@ -207,7 +240,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14.5px;border-top:1px so
   </div>
 </section>
 
-<section id="impact" class="alt">
+<section id="impact">
   <div class="wrap">
     <h2>Impact &amp; next steps</h2>
     <p class="sub">Where this goes from here, and where the Enactus team could help.</p>
